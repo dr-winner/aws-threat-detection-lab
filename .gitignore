@@ -9,6 +9,8 @@ crash.log
 
 # Build artifacts
 lambda/*.zip
+__pycache__/
+*.pyc
 
 # OS / editor
 .DS_Store

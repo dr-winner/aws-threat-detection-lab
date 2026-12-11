@@ -45,6 +45,7 @@ jobs:
           #   X-Ray (50), no code signing (272), default env encryption (173)
           # - Logs: 30-day retention, AWS-managed encryption (338,158)
           # - GuardDuty: single-account lab, no org delegated admin (2_3)
+          # - SNS: no topic-level KMS encryption in this lab (26)
           skip_check: CKV_AWS_144,CKV_AWS_145,CKV_AWS_35,CKV_AWS_18,CKV2_AWS_62,CKV_AWS_252,CKV2_AWS_10,CKV_AWS_117,CKV_AWS_116,CKV_AWS_50,CKV_AWS_272,CKV_AWS_173,CKV_AWS_338,CKV_AWS_158,CKV2_AWS_3,CKV_AWS_26
 
   python:
@@ -58,7 +59,7 @@ jobs:
 
       - name: ruff (lint)
         run: |
-          pip install ruff
+          pip install "ruff==0.17.7"
           ruff check lambda/
 
       - name: syntax check

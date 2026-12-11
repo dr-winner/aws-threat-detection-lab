@@ -6,6 +6,7 @@ where, and the ATT&CK context carried on the EventBridge rule description.
 
 import json
 import os
+import urllib.error
 import urllib.request
 
 import boto3
@@ -80,7 +81,7 @@ def lambda_handler(event, _context):
     if SLACK_WEBHOOK_URL:
         try:
             _post_slack(subject, body)
-        except Exception as exc:  # Slack is best-effort; SNS already delivered
+        except (urllib.error.URLError, OSError, ValueError) as exc:  # Slack is best-effort; SNS already delivered
             print(f"slack delivery failed: {exc}")
 
     return {"ok": True, "subject": subject}
